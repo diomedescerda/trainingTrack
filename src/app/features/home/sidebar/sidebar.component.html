@@ -6,7 +6,7 @@
 
   <a class="sidebar-logo" routerLink="/" aria-label="Go to Training Track overview">
     <div class="logo-icon"><mat-icon>fitness_center</mat-icon></div>
-    <span class="logo-text">MyApp</span>
+    <span class="logo-text">Fitness Control</span>
   </a>
 
   <span class="nav-section-label">Main</span>
@@ -17,11 +17,15 @@
     </a>
     <a routerLink="/gym" routerLinkActive="active">
       <mat-icon>bar_chart</mat-icon>
-      <span class="nav-label">Analytics</span>
+      <span class="nav-label">Gym</span>
     </a>
     <a routerLink="/running" routerLinkActive="active">
       <mat-icon>group</mat-icon>
-      <span class="nav-label">Users</span>
+      <span class="nav-label">Running</span>
+    </a>
+    <a routerLink="/running" routerLinkActive="active">
+      <mat-icon>group</mat-icon>
+      <span class="nav-label">Profile</span>
     </a>
     <button type="button" class="nav-action" (click)="logout()">
       <mat-icon>group</mat-icon>
