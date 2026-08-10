@@ -20,6 +20,9 @@ export class Login {
 
   email = '';
   password = '';
+  name = '';
+  height = 0;
+  birthDate = '';
   mode = signal<'login' | 'register'>('login');
   loading = signal(false);
   error = signal('');
@@ -39,7 +42,11 @@ export class Login {
       if (this.mode() === 'login') {
         await this.authService.login(this.email, this.password);
       } else {
-        await this.authService.register(this.email, this.password);
+        await this.authService.register(this.email, this.password, {
+          name: this.name,
+          height: this.height,
+          birthDate: this.birthDate,
+        });
       }
 
       const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') ?? '/dashboard';

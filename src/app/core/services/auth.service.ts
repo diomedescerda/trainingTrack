@@ -6,6 +6,12 @@ export interface AuthUser {
   displayName: string;
 }
 
+export interface RegistrationDetails {
+  name: string;
+  height: number;
+  birthDate: string;
+}
+
 interface AuthResponse {
   user?: AuthUser;
   message?: string;
@@ -58,12 +64,12 @@ export class AuthService {
     await this.setUserFromResponse(response);
   }
 
-  async register(email: string, password: string): Promise<void> {
+  async register(email: string, password: string, details: RegistrationDetails): Promise<void> {
     const response = await fetch(`${this.apiUrl}/register`, {
       method: 'POST',
       credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ email, password, ...details }),
     });
 
     await this.setUserFromResponse(response);
