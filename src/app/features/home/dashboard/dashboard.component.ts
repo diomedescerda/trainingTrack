@@ -15,9 +15,9 @@ import { BaseChartDirective } from 'ng2-charts';
 import { ChartConfiguration, ChartData, ChartType } from 'chart.js';
 import { RouterModule } from '@angular/router';
 import { Dialog } from '@angular/cdk/dialog';
-import { BodyMeasurementFormComponent } from '../dashboard/body-measurement-form/body-measurement-form.component';
-import { WorkoutFormComponent } from '../dashboard/workout-form/workout-form.component';
-import { RunningFormComponent } from '../dashboard/running-form/running-form.component';
+import { BodyMeasurementFormComponent } from '../dashboard/forms/body-measurement-form/body-measurement-form.component';
+import { WorkoutFormComponent } from '../dashboard/forms/workout-form/workout-form.component';
+import { RunningFormComponent } from '../dashboard/forms/running-form/running-form.component';
 import { UserService } from '../../../core/services/user.service'
 import { BodyMeasurementService } from '../../../core/services/body-measurement.service'
 import { RunningSessionService } from '../../../core/services/running-session.service'
@@ -26,6 +26,7 @@ import { User } from '../../../shared/interfaces/user.interface'
 import { BodyMeasurement } from '../../../shared/interfaces/body-measurement.interface';
 import { RunningSession } from '../../../shared/interfaces/running-session.interface';
 import { WorkoutSession } from '../../../shared/interfaces/workout-session.interface';
+import { WorkoutExercise } from '../../../shared/interfaces/workout-exercise.interface';
 
 interface RecentActivity {
   id: string;
@@ -35,6 +36,7 @@ interface RecentActivity {
   duration?: string;
   avgPace?: string;
   notes?: string;
+  workoutExercises?: WorkoutExercise[];
 }
 
 interface PersonalBest {
@@ -196,7 +198,8 @@ export class Dashboard implements OnInit {
       id: w.id,
       type: 'workout' as const,
       date: w.date,
-      notes: w.notes
+      notes: w.notes,
+      workoutExercise: w.workoutExercises
     }));
 
     const combined = [...runningSessions, ...workoutSessions]
@@ -306,7 +309,7 @@ export class Dashboard implements OnInit {
     if (activity.type === 'run') {
       return `Distance: ${activity.distance}km · Time: ${this.formatTimeInterval(activity.duration!)} · Pace: ${this.formatTimeInterval(activity.avgPace!)}/km`;
     } else {
-      return activity.notes ?? 'Gym session';
+      return `Workout: ${activity.workoutExercises}`;
     }
   }
 }

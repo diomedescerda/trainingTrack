@@ -1,14 +1,14 @@
 import { Component, inject, signal, computed } from '@angular/core';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { FormsModule } from '@angular/forms';
-import { ExerciseService } from '../../../../core/services/exercise.service';
-import { Exercise } from '../../../../shared/interfaces/exercise.interface';
+import { ExerciseService } from '../../../../../core/services/exercise.service';
+import { Exercise } from '../../../../../shared/interfaces/exercise.interface';
 
 @Component({
   selector: 'app-workout-form',
   imports: [FormsModule],
   templateUrl: './workout-form.component.html',
-  styleUrl: '../template-form.component.scss',
+  styleUrl: '../../template-form.component.scss',
 })
 export class WorkoutFormComponent {
   data = inject(DIALOG_DATA);

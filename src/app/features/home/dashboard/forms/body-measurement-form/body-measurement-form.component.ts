@@ -6,7 +6,7 @@ import { FormsModule } from '@angular/forms';
   selector: 'app-body-measurement-form',
   imports: [FormsModule],
   templateUrl: './body-measurement-form.component.html',
-  styleUrl: '../template-form.component.scss',
+  styleUrl: '../../template-form.component.scss',
 })
 export class BodyMeasurementFormComponent {
   data = inject(DIALOG_DATA);

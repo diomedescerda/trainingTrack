@@ -6,7 +6,7 @@ import { FormsModule } from '@angular/forms';
   selector: 'app-running-form',
   imports: [FormsModule],
   templateUrl: './running-form.component.html',
-  styleUrl: '../template-form.component.scss',
+  styleUrl: '../../template-form.component.scss',
 })
 export class RunningFormComponent {
   data = inject(DIALOG_DATA);
