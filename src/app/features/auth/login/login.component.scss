@@ -136,13 +136,21 @@ form {
 }
 
 .password-field.password-invalid {
+  --mat-sys-primary: var(--mat-sys-error);
   --mdc-outlined-text-field-outline-color: var(--mat-sys-error);
+  --mdc-outlined-text-field-hover-outline-color: var(--mat-sys-error);
   --mdc-outlined-text-field-focus-outline-color: var(--mat-sys-error);
+  --mdc-outlined-text-field-label-text-color: var(--mat-sys-error);
+  --mdc-outlined-text-field-focus-label-text-color: var(--mat-sys-error);
 }
 
 .password-field.password-valid {
+  --mat-sys-primary: #2e7d32;
   --mdc-outlined-text-field-outline-color: #2e7d32;
+  --mdc-outlined-text-field-hover-outline-color: #2e7d32;
   --mdc-outlined-text-field-focus-outline-color: #2e7d32;
+  --mdc-outlined-text-field-label-text-color: #2e7d32;
+  --mdc-outlined-text-field-focus-label-text-color: #2e7d32;
 }
 
 .password-hint {
