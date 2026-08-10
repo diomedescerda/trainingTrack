@@ -5,7 +5,7 @@ import { User } from '../../shared/interfaces/user.interface'
   providedIn: 'root',
 })
 export class UserService {
-  private readonly apiUrl = 'http://localhost:8080/api/Users';
+  private readonly apiUrl = 'http://localhost:8080/api/UsersProfile';
 
   async getAll(): Promise<User[]> {
     const response = await fetch(this.apiUrl);
