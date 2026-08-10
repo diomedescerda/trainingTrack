@@ -17,11 +17,13 @@
         Make every session count and keep your momentum visible.
       </p>
       <div class="hero-actions">
-        <a class="hero-button hero-button--primary" routerLink="/dashboard">
-          Open dashboard
-          <mat-icon>arrow_forward</mat-icon>
-        </a>
-        <a class="hero-button hero-button--secondary" routerLink="/gym">
+        @if (isLoggedIn()) {
+          <a class="hero-button hero-button--primary" routerLink="/dashboard">
+            Open dashboard
+            <mat-icon>arrow_forward</mat-icon>
+          </a>
+        }
+        <a class="hero-button hero-button--secondary" [routerLink]="isLoggedIn() ? '/gym' : '/login'">
           Start training
           <mat-icon>fitness_center</mat-icon>
         </a>
@@ -36,52 +38,167 @@
     </div>
   </div>
 
-  <div class="feature-heading">
-    <div>
-      <p class="eyebrow">YOUR TRAINING TOOLKIT</p>
-      <h2>Everything in one place</h2>
+  <section class="preview-section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">A CLEARER PICTURE</p>
+        <h2>See your work add up.</h2>
+      </div>
+      <p>Training Track turns individual sessions into a view of your momentum.</p>
     </div>
-    <p>Choose a track to log activity or review your progress.</p>
-  </div>
 
-  <div class="feature-grid">
-    <a class="feature-card feature-card--gym" routerLink="/gym">
-      <span class="feature-icon"><mat-icon>fitness_center</mat-icon></span>
-      <span class="feature-content">
-        <span class="feature-label">Strength</span>
-        <strong>Gym tracking</strong>
-        <span>Log exercises, sets, reps, and weight as you build consistency.</span>
-      </span>
-      <mat-icon class="feature-arrow">arrow_outward</mat-icon>
+    <div class="dashboard-preview" aria-label="Preview of the Training Track dashboard">
+      <div class="preview-topbar">
+        <div>
+          <span class="preview-kicker">WEEKLY SNAPSHOT</span>
+          <strong>Your week</strong>
+        </div>
+        <span class="sample-badge">Sample view</span>
+      </div>
+
+      <div class="preview-stats">
+        <div class="preview-stat">
+          <mat-icon>directions_run</mat-icon>
+          <span>Distance</span>
+          <strong>24.8 km</strong>
+          <small>+18% this week</small>
+        </div>
+        <div class="preview-stat">
+          <mat-icon>fitness_center</mat-icon>
+          <span>Gym sessions</span>
+          <strong>4</strong>
+          <small>Weekly target: 5</small>
+        </div>
+        <div class="preview-stat">
+          <mat-icon>monitor_weight</mat-icon>
+          <span>Body weight</span>
+          <strong>78.4 kg</strong>
+          <small>Updated today</small>
+        </div>
+        <div class="preview-stat preview-stat--highlight">
+          <mat-icon>local_fire_department</mat-icon>
+          <span>Training streak</span>
+          <strong>12 days</strong>
+          <small>Keep it moving</small>
+        </div>
+      </div>
+
+      <div class="preview-lower">
+        <div class="preview-chart">
+          <div class="preview-panel-heading">
+            <strong>Weekly progress</strong>
+            <span>Last 7 days</span>
+          </div>
+          <div class="chart-bars" aria-hidden="true">
+            <span style="--bar-height: 38%"><i>Mon</i></span>
+            <span style="--bar-height: 58%"><i>Tue</i></span>
+            <span style="--bar-height: 44%"><i>Wed</i></span>
+            <span style="--bar-height: 78%"><i>Thu</i></span>
+            <span style="--bar-height: 52%"><i>Fri</i></span>
+            <span style="--bar-height: 92%"><i>Sat</i></span>
+            <span style="--bar-height: 64%"><i>Sun</i></span>
+          </div>
+        </div>
+        <div class="preview-activity">
+          <div class="preview-panel-heading">
+            <strong>Recent activity</strong>
+            <mat-icon>more_horiz</mat-icon>
+          </div>
+          <div class="activity-row">
+            <span class="activity-dot activity-dot--run"><mat-icon>directions_run</mat-icon></span>
+            <span><strong>Easy run</strong><small>5.2 km · Today</small></span>
+            <b>32:18</b>
+          </div>
+          <div class="activity-row">
+            <span class="activity-dot activity-dot--gym"><mat-icon>fitness_center</mat-icon></span>
+            <span><strong>Upper body</strong><small>6 exercises · Yesterday</small></span>
+            <b>42 min</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="workflow-section">
+    <div class="section-heading section-heading--centered">
+      <p class="eyebrow">A SIMPLE LOOP</p>
+      <h2>Make progress easier to see.</h2>
+    </div>
+    <div class="workflow-grid">
+      <article class="workflow-step">
+        <span class="step-number">01</span>
+        <mat-icon>edit_note</mat-icon>
+        <h3>Log the work</h3>
+        <p>Record your gym sets, running distance, and body measurements while they are fresh.</p>
+      </article>
+      <article class="workflow-step">
+        <span class="step-number">02</span>
+        <mat-icon>query_stats</mat-icon>
+        <h3>Track the pattern</h3>
+        <p>Bring your sessions together and see the habits, goals, and trends behind them.</p>
+      </article>
+      <article class="workflow-step">
+        <span class="step-number">03</span>
+        <mat-icon>trending_up</mat-icon>
+        <h3>Keep improving</h3>
+        <p>Use your history and personal bests to decide what your next session should be.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="toolkit-section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">YOUR TRAINING TOOLKIT</p>
+        <h2>Built around how you train.</h2>
+      </div>
+      <p>One place for the parts of your routine that matter most.</p>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature-card feature-card--gym">
+        <span class="feature-icon"><mat-icon>fitness_center</mat-icon></span>
+        <span class="feature-content">
+          <span class="feature-label">Strength</span>
+          <strong>Gym tracking</strong>
+          <span>Log exercises, sets, reps, and weight as you build consistency.</span>
+        </span>
+      </article>
+      <article class="feature-card feature-card--running">
+        <span class="feature-icon"><mat-icon>directions_run</mat-icon></span>
+        <span class="feature-content">
+          <span class="feature-label">Endurance</span>
+          <strong>Running sessions</strong>
+          <span>Keep distance, pace, duration, and weekly momentum together.</span>
+        </span>
+      </article>
+      <article class="feature-card feature-card--dashboard">
+        <span class="feature-icon"><mat-icon>insights</mat-icon></span>
+        <span class="feature-content">
+          <span class="feature-label">Perspective</span>
+          <strong>Progress dashboard</strong>
+          <span>See recent activity, goals, body weight, and personal bests at a glance.</span>
+        </span>
+      </article>
+      <article class="feature-card feature-card--measurements">
+        <span class="feature-icon"><mat-icon>monitor_weight</mat-icon></span>
+        <span class="feature-content">
+          <span class="feature-label">Change</span>
+          <strong>Body measurements</strong>
+          <span>Keep an eye on weight and measurements alongside your training history.</span>
+        </span>
+      </article>
+    </div>
+  </section>
+
+  <section class="closing-cta">
+    <div>
+      <p class="eyebrow">YOUR NEXT SESSION</p>
+      <h2>Start where you are. Build from there.</h2>
+    </div>
+    <a class="hero-button hero-button--primary" [routerLink]="isLoggedIn() ? '/dashboard' : '/login'">
+      {{ isLoggedIn() ? 'Open dashboard' : 'Create your account' }}
+      <mat-icon>arrow_forward</mat-icon>
     </a>
-
-    <a class="feature-card feature-card--running" routerLink="/running">
-      <span class="feature-icon"><mat-icon>directions_run</mat-icon></span>
-      <span class="feature-content">
-        <span class="feature-label">Endurance</span>
-        <strong>Running sessions</strong>
-        <span>Keep your distance, pace, duration, and weekly momentum together.</span>
-      </span>
-      <mat-icon class="feature-arrow">arrow_outward</mat-icon>
-    </a>
-
-    <a class="feature-card feature-card--dashboard" routerLink="/dashboard">
-      <span class="feature-icon"><mat-icon>insights</mat-icon></span>
-      <span class="feature-content">
-        <span class="feature-label">Overview</span>
-        <strong>Progress dashboard</strong>
-        <span>See recent activity, goals, body weight, and personal bests at a glance.</span>
-      </span>
-      <mat-icon class="feature-arrow">arrow_outward</mat-icon>
-    </a>
-
-    <article class="feature-card feature-card--measurements">
-      <span class="feature-icon"><mat-icon>monitor_weight</mat-icon></span>
-      <span class="feature-content">
-        <span class="feature-label">Recovery and change</span>
-        <strong>Body measurements</strong>
-        <span>Keep an eye on weight and measurements alongside your training history.</span>
-      </span>
-    </article>
-  </div>
+  </section>
 </section>
