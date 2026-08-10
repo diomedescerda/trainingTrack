@@ -124,6 +124,39 @@ form {
   gap: 4px;
 }
 
+.password-field {
+  --mdc-outlined-text-field-outline-color: var(--mat-sys-outline);
+  --mdc-outlined-text-field-focus-outline-color: var(--mat-sys-primary);
+}
+
+.password-field ::ng-deep .mdc-notched-outline__leading,
+.password-field ::ng-deep .mdc-notched-outline__notch,
+.password-field ::ng-deep .mdc-notched-outline__trailing {
+  transition: border-color 180ms ease;
+}
+
+.password-field.password-invalid {
+  --mdc-outlined-text-field-outline-color: var(--mat-sys-error);
+  --mdc-outlined-text-field-focus-outline-color: var(--mat-sys-error);
+}
+
+.password-field.password-valid {
+  --mdc-outlined-text-field-outline-color: #2e7d32;
+  --mdc-outlined-text-field-focus-outline-color: #2e7d32;
+}
+
+.password-hint {
+  margin: -2px 0 8px;
+  color: var(--mat-sys-error);
+  font-size: 0.78rem;
+  line-height: 1.35;
+  transition: color 180ms ease;
+}
+
+.password-hint-valid {
+  color: #2e7d32;
+}
+
 .form-error {
   margin: 0 0 8px;
   color: var(--mat-sys-error);

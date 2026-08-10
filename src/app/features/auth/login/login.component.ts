@@ -20,12 +20,25 @@ export class Login {
 
   email = '';
   password = '';
+  passwordConfirmation = '';
   name = '';
   height = 0;
   birthDate = '';
   mode = signal<'login' | 'register'>('login');
   loading = signal(false);
   error = signal('');
+
+  get passwordMeetsCriteria(): boolean {
+    return this.password.length >= 8
+      && /[a-z]/.test(this.password)
+      && /[A-Z]/.test(this.password)
+      && /\d/.test(this.password)
+      && /[^A-Za-z0-9]/.test(this.password);
+  }
+
+  get passwordsMatch(): boolean {
+    return this.passwordConfirmation.length > 0 && this.password === this.passwordConfirmation;
+  }
 
   constructor() {
     const providerError = this.route.snapshot.queryParamMap.get('error');
@@ -35,6 +48,11 @@ export class Login {
   }
 
   async submit(): Promise<void> {
+    if (this.mode() === 'register' && (!this.passwordMeetsCriteria || !this.passwordsMatch)) {
+      this.error.set('Use a valid password and make sure both password fields match.');
+      return;
+    }
+
     this.loading.set(true);
     this.error.set('');
 
