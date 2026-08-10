@@ -11,7 +11,11 @@
 
   <span class="nav-section-label">Main</span>
   <nav>
-    <a routerLink="/" routerLinkActive="active">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      <mat-icon>home</mat-icon>
+      <span class="nav-label">Overview</span>
+    </a>
+    <a routerLink="/dashboard" routerLinkActive="active">
       <mat-icon>dashboard</mat-icon>
       <span class="nav-label">Dashboard</span>
     </a>

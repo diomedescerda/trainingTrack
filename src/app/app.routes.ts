@@ -3,6 +3,7 @@ import { Home } from './features/home/home.component';
 import { Gym } from './features/gym/gym.component';
 import { Running } from './features/running/running.component'
 import { Dashboard } from './features/home/dashboard/dashboard.component';
+import { Overview } from './features/home/overview/overview.component';
 
 export const routes: Routes = [
     {
@@ -12,6 +13,12 @@ export const routes: Routes = [
         children: [
           {
             path: '',
+            title: 'Training Track',
+            component: Overview
+          },
+          {
+            path: 'dashboard',
+            title: 'Dashboard',
             component: Dashboard
           },
           {
