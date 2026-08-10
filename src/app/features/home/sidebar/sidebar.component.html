@@ -4,17 +4,13 @@
   (mouseenter)="onMouseEnter()"
   (mouseleave)="onMouseLeave()">
 
-  <div class="sidebar-logo">
+  <a class="sidebar-logo" routerLink="/" aria-label="Go to Training Track overview">
     <div class="logo-icon"><mat-icon>fitness_center</mat-icon></div>
     <span class="logo-text">MyApp</span>
-  </div>
+  </a>
 
   <span class="nav-section-label">Main</span>
   <nav>
-    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-      <mat-icon>home</mat-icon>
-      <span class="nav-label">Overview</span>
-    </a>
     <a routerLink="/dashboard" routerLinkActive="active">
       <mat-icon>dashboard</mat-icon>
       <span class="nav-label">Dashboard</span>
